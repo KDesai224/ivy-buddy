@@ -4,7 +4,7 @@
 #   docker compose down       stop, keeping data
 #   docker compose down -v    stop and wipe data (forces a re-seed)
 #
-# See docs/LOCAL_DEV.md for the full clone-to-running-stack walkthrough.
+# See README.md for the full clone-to-running-stack walkthrough.
 
 services:
   db:

@@ -98,7 +98,7 @@ class _QuickCheckScreenState extends State<QuickCheckScreen> {
                           const SizedBox(height: 12),
                           Text(
                             'Not quite — think about what a plant drinks and soaks up.',
-                            style: AppTypography.bodyStrong(color: AppColors.coral),
+                            style: AppTypography.bodyStrong(color: AppColors.coralInk),
                           ),
                         ],
                       ],
@@ -151,10 +151,10 @@ class _OptionTile extends StatelessWidget {
         break;
       case _TileStatus.correct:
         bg = AppColors.mintBg;
-        border = AppColors.primaryGreen;
-        badgeBg = AppColors.primaryGreen;
-        badgeFg = AppColors.surface;
-        trailing = const Icon(Icons.check_circle_rounded, color: AppColors.primaryGreen, size: 26);
+        border = AppColors.progressGreen;
+        badgeBg = AppColors.progressGreen;
+        badgeFg = AppColors.ink;
+        trailing = const Icon(Icons.check_circle_rounded, color: AppColors.progressGreen, size: 26);
         break;
       case _TileStatus.wrong:
         bg = AppColors.coralBg;

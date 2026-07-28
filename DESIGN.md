@@ -65,15 +65,23 @@ follows:
 
 | Meaning | Token | Hex |
 | --- | --- | --- |
-| Progress / success / primary action | `primaryGreen` | `#3FA75C` |
-| Success text on tint | `primaryGreenDark` | `#2C8548` |
-| Success surface tint | `mintBg` / `mintBgLight` | `#DCEFE0` / `#EFF8F1` |
-| Wrong / needs fixing / streak | `coral` / `coralBg` | `#F0665B` / `#FCE7E5` |
+| Progress / success indicator | `progressGreen` | `#86C41E` |
+| Primary action (CTA button) | `ctaGreen` / `ctaGreenPressed` | `#BFEC6A` / `#A5DE3D` |
+| Success surface tint | `mintBg` | `#B2D5B8` |
+| Wrong / needs fixing / streak | `coral` | `#ED3524` |
 | Hint / almost / reward | `amber` / `amberBg` | `#F3C348` / `#FBF0D6` |
-| "Go learn" content action | `skyBlue` | `#4FA9E8` |
-| Neutral warm surface | `creamBg` | `#FBF4E9` |
+| "Go learn" content action | `skyBlue` | `#4FB7E4` |
+| Sky surface tint | `skyBg` | `#E7F8FF` |
+| Neutral warm surface | `creamBg` | `#FEF8E0` |
 | Text | `ink` / `inkMuted` | `#1F2A24` / `#6B7873` |
 | Card surface / hairline | `surface` / `border` | `#FFFFFF` / `#E7EDE9` |
+
+> Updated 2026-07-28 against the latest brand palette. `primaryGreen` has been split into two
+> distinct tokens because the source app actually uses two different greens: a punchier
+> yellow-green for CTA buttons (with a darker pressed state) and a separate, more saturated green
+> reserved for progress bars. `coralBg` and `primaryGreenDark` are dropped for now — no tint/dark
+> variant was supplied for the new coral or CTA green; add them once a designer specs one (e.g. a
+> ~12% tint of `coral` for `coralBg`).
 
 **Background system** — the app never sits on white. The scaffold background is a warm paper cream
 `warmBg #F3ECDD`, overlaid with two large blurred radial glows: peach (`#F6E1CE`, 360 px) bleeding in
@@ -86,8 +94,13 @@ sit behind all content. This is what makes the app read "toy-like" rather than "
 
 Two Google Fonts, strictly divided by job:
 
-- **Baloo 2** — headlines, titles, eyebrows, button labels. Rounded, heavy, playful.
+- **Fredoka** *(proposed swap, 2026-07-28)* — headlines, titles, eyebrows, button labels. Was
+  **Baloo 2**; swapping in Fredoka to match the brand wordmark's chunky, inflated bubble-letter
+  look. Fredoka ships as a variable font (Light–Bold), so use SemiBold/Bold for headlines and
+  Bold for button labels — heavier weights get closest to the wordmark. Both are free on Google
+  Fonts, so this is a drop-in `google_fonts` package swap, no licensing to sort out.
 - **Nunito** — all body copy, stat numbers, strong body. Rounded sans with generous line-height.
+  Unchanged — it already reads as "bubbly" and pairs cleanly with Fredoka's rounder terminals.
 
 | Style | Font | Size / weight | Used for |
 | --- | --- | --- | --- |

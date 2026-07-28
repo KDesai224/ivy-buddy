@@ -79,7 +79,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         TextField(
                           controller: _nameController,
                           style: AppTypography.title(),
-                          cursorColor: AppColors.primaryGreen,
+                          cursorColor: AppColors.greenInk,
                           decoration: const InputDecoration(
                             isDense: true,
                             border: InputBorder.none,
@@ -187,12 +187,12 @@ class _VoiceChip extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(Icons.play_circle_fill_rounded,
-                  size: 20, color: selected ? Colors.white : color),
+                  size: 20, color: selected ? AppColors.readableOn(color) : color),
               const SizedBox(width: 8),
               Text(
                 label,
                 style: AppTypography.button(
-                    color: selected ? Colors.white : AppColors.ink),
+                    color: selected ? AppColors.readableOn(color) : AppColors.ink),
               ),
             ],
           ),
@@ -226,7 +226,7 @@ class _ShapeChip extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(999),
             border: Border.all(
-              color: selected ? AppColors.primaryGreen : AppColors.border,
+              color: selected ? AppColors.progressGreen : AppColors.border,
               width: selected ? 1.5 : 1,
             ),
           ),
@@ -234,7 +234,7 @@ class _ShapeChip extends StatelessWidget {
             child: Text(
               label,
               style: AppTypography.button(
-                color: selected ? AppColors.primaryGreenDark : AppColors.ink,
+                color: selected ? AppColors.greenInk : AppColors.ink,
               ),
             ),
           ),

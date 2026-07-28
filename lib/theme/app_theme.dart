@@ -4,31 +4,34 @@ import 'package:google_fonts/google_fonts.dart';
 import 'app_colors.dart';
 import 'app_metrics.dart';
 
-/// Font pairing (design.md §3.2):
-/// - Baloo 2: headlines + eyebrow labels — rounded, bold, toy-like, does the
-///   "screen-type badge" job the spec calls for.
+/// Font pairing (DESIGN.md §3.2):
+/// - Fredoka: headlines, titles, eyebrows and button labels — chunky, inflated
+///   bubble letters matching the brand wordmark. Swapped in for Baloo 2 on
+///   2026-07-28. Fredoka is a variable font shipping Light–Bold (w300–w700),
+///   so w700 is the ceiling: the old w800 headline is now Bold, and titles sit
+///   at SemiBold/Bold per the spec.
 /// - Nunito: body copy — rounded sans with generous line-height, tuned for
-///   an 8-year-old's reading level rather than a dense UI face.
+///   an 8-year-old's reading level rather than a dense UI face. Unchanged.
 class AppTypography {
   AppTypography._();
 
-  static TextStyle headline({Color color = AppColors.ink}) => GoogleFonts.baloo2(
+  static TextStyle headline({Color color = AppColors.ink}) => GoogleFonts.fredoka(
         fontSize: 26,
-        fontWeight: FontWeight.w800,
+        fontWeight: FontWeight.w700,
         height: 1.15,
         color: color,
       );
 
-  static TextStyle title({Color color = AppColors.ink}) => GoogleFonts.baloo2(
+  static TextStyle title({Color color = AppColors.ink}) => GoogleFonts.fredoka(
         fontSize: 20,
-        fontWeight: FontWeight.w700,
+        fontWeight: FontWeight.w600,
         height: 1.2,
         color: color,
       );
 
-  static TextStyle eyebrow({Color color = AppColors.primaryGreen}) => GoogleFonts.baloo2(
+  static TextStyle eyebrow({Color color = AppColors.greenInk}) => GoogleFonts.fredoka(
         fontSize: 12,
-        fontWeight: FontWeight.w700,
+        fontWeight: FontWeight.w600,
         letterSpacing: 0.6,
         height: 1.2,
         color: color,
@@ -70,7 +73,9 @@ class AppTypography {
         color: color,
       );
 
-  static TextStyle button({Color color = AppColors.surface}) => GoogleFonts.baloo2(
+  /// CTA label. Defaults to [AppColors.ink]: the brand `ctaGreen` is a light
+  /// yellow-green, so white button text would land at 1.4:1 — unreadable.
+  static TextStyle button({Color color = AppColors.ink}) => GoogleFonts.fredoka(
         fontSize: 17,
         fontWeight: FontWeight.w700,
         height: 1,
@@ -80,10 +85,12 @@ class AppTypography {
 
 ThemeData buildAppTheme() {
   final colorScheme = ColorScheme.fromSeed(
-    seedColor: AppColors.primaryGreen,
+    seedColor: AppColors.progressGreen,
     brightness: Brightness.light,
-    primary: AppColors.primaryGreen,
-    onPrimary: AppColors.surface,
+    primary: AppColors.progressGreen,
+    // Both brand greens are light enough that ink, not white, is the readable
+    // foreground on top of them.
+    onPrimary: AppColors.ink,
     secondary: AppColors.skyBlue,
     error: AppColors.coral,
     surface: AppColors.surface,
@@ -112,15 +119,15 @@ ThemeData buildAppTheme() {
     ),
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
-        backgroundColor: AppColors.primaryGreen,
-        foregroundColor: AppColors.surface,
+        backgroundColor: AppColors.ctaGreen,
+        foregroundColor: AppColors.ink,
         minimumSize: const Size.fromHeight(AppSpacing.ctaHeight),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.pill)),
         textStyle: AppTypography.button(),
         elevation: 0,
       ),
     ),
-    splashColor: AppColors.primaryGreen.withValues(alpha: 0.12),
+    splashColor: AppColors.progressGreen.withValues(alpha: 0.12),
     highlightColor: Colors.transparent,
   );
 }

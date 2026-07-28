@@ -4,13 +4,15 @@ import '../theme/app_colors.dart';
 import '../theme/app_metrics.dart';
 import '../theme/app_theme.dart';
 
-/// The one CTA style used everywhere (design.md §3.3/§6): full-width pill,
+/// The one CTA style used everywhere (DESIGN.md §3.3/§6): full-width pill,
 /// 56px tall. Variant controls color, which — per the component table —
 /// carries fixed meaning app-wide: green primary, blue "go learn", coral
 /// "fix/correct", amber reserved for cosmetic/reward (M2), grey = locked.
 enum PillVariant { green, blue, coral, amberOutline, disabled }
 
-class PillButton extends StatelessWidget {
+/// Stateful so the primary variant can render `ctaGreenPressed` on tap-down —
+/// the brand palette specs a pressed green, which a ripple alone wouldn't use.
+class PillButton extends StatefulWidget {
   const PillButton({
     super.key,
     required this.label,
@@ -27,22 +29,34 @@ class PillButton extends StatelessWidget {
   final bool fullWidth;
 
   @override
+  State<PillButton> createState() => _PillButtonState();
+}
+
+class _PillButtonState extends State<PillButton> {
+  bool _pressed = false;
+
+  void _setPressed(bool value) {
+    if (_pressed != value) setState(() => _pressed = value);
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final bool isOutline = variant == PillVariant.amberOutline;
-    final bool isDisabled = variant == PillVariant.disabled || onPressed == null;
+    final bool isOutline = widget.variant == PillVariant.amberOutline;
+    final bool isDisabled = widget.variant == PillVariant.disabled || widget.onPressed == null;
 
     Color bg;
     Color fg;
     Color? borderColor;
 
-    switch (variant) {
+    switch (widget.variant) {
       case PillVariant.green:
-        bg = AppColors.primaryGreen;
-        fg = AppColors.surface;
+        // ctaGreen is a light yellow-green: ink reads at 10.9:1, white at 1.4:1.
+        bg = _pressed ? AppColors.ctaGreenPressed : AppColors.ctaGreen;
+        fg = AppColors.ink;
         break;
       case PillVariant.blue:
         bg = AppColors.skyBlue;
-        fg = AppColors.surface;
+        fg = AppColors.ink;
         break;
       case PillVariant.coral:
         bg = AppColors.coral;
@@ -50,7 +64,7 @@ class PillButton extends StatelessWidget {
         break;
       case PillVariant.amberOutline:
         bg = AppColors.surface;
-        fg = AppColors.primaryGreenDark;
+        fg = AppColors.greenInk;
         borderColor = AppColors.amber;
         break;
       case PillVariant.disabled:
@@ -59,23 +73,23 @@ class PillButton extends StatelessWidget {
         break;
     }
 
-    if (isDisabled && variant != PillVariant.disabled) {
+    if (isDisabled && widget.variant != PillVariant.disabled) {
       bg = AppColors.border;
       fg = AppColors.inkMuted;
       borderColor = null;
     }
 
     final child = Row(
-      mainAxisSize: fullWidth ? MainAxisSize.max : MainAxisSize.min,
+      mainAxisSize: widget.fullWidth ? MainAxisSize.max : MainAxisSize.min,
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        if (icon != null) ...[
-          Icon(icon, size: 20, color: fg),
+        if (widget.icon != null) ...[
+          Icon(widget.icon, size: 20, color: fg),
           const SizedBox(width: 8),
         ],
         Flexible(
           child: Text(
-            label,
+            widget.label,
             style: AppTypography.button(color: fg),
             textAlign: TextAlign.center,
             overflow: TextOverflow.ellipsis,
@@ -85,7 +99,7 @@ class PillButton extends StatelessWidget {
     );
 
     return SizedBox(
-      width: fullWidth ? double.infinity : null,
+      width: widget.fullWidth ? double.infinity : null,
       height: AppSpacing.ctaHeight,
       child: Material(
         color: bg,
@@ -95,7 +109,10 @@ class PillButton extends StatelessWidget {
         ),
         child: InkWell(
           borderRadius: BorderRadius.circular(AppRadius.pill),
-          onTap: isDisabled ? null : onPressed,
+          onTap: isDisabled ? null : widget.onPressed,
+          onTapDown: isDisabled ? null : (_) => _setPressed(true),
+          onTapUp: isDisabled ? null : (_) => _setPressed(false),
+          onTapCancel: isDisabled ? null : () => _setPressed(false),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 24),
             child: Center(child: child),

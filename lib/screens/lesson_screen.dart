@@ -53,7 +53,7 @@ class LessonScreen extends StatelessWidget {
                                 ),
                                 child: const Icon(
                                   Icons.volume_up_rounded,
-                                  color: Colors.white,
+                                  color: AppColors.ink,
                                   size: 22,
                                 ),
                               ),
@@ -97,7 +97,7 @@ class LessonScreen extends StatelessWidget {
                             concept: 'water',
                             icon: Icons.water_drop_rounded,
                             label: 'Water',
-                            tint: Color(0x264FA9E8),
+                            tint: AppColors.skyBg,
                             iconColor: AppColors.skyBlue,
                           ),
                         ),
@@ -108,7 +108,7 @@ class LessonScreen extends StatelessWidget {
                             icon: Icons.air_rounded,
                             label: 'Air',
                             tint: AppColors.mintBg,
-                            iconColor: AppColors.primaryGreenDark,
+                            iconColor: AppColors.greenInk,
                           ),
                         ),
                       ],
@@ -132,7 +132,7 @@ class LessonScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Text('FUN FACT', style: AppTypography.eyebrow(color: AppColors.coral)),
+                          Text('FUN FACT', style: AppTypography.eyebrow(color: AppColors.coralInk)),
                           const SizedBox(height: 10),
                           Text.rich(
                             TextSpan(
@@ -141,7 +141,7 @@ class LessonScreen extends StatelessWidget {
                                 const TextSpan(text: 'This special mix is called '),
                                 TextSpan(
                                   text: 'photosynthesis',
-                                  style: AppTypography.bodyStrong(color: AppColors.primaryGreenDark),
+                                  style: AppTypography.bodyStrong(color: AppColors.greenInk),
                                 ),
                                 const TextSpan(text: '! 🌱'),
                               ],
@@ -182,7 +182,7 @@ class _LessonProgressStrip extends StatelessWidget {
             width: 18,
             height: 6,
             decoration: BoxDecoration(
-              color: i == step ? AppColors.primaryGreen : AppColors.border,
+              color: i == step ? AppColors.progressGreen : AppColors.border,
               borderRadius: BorderRadius.circular(3),
             ),
           ),

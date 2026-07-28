@@ -137,7 +137,7 @@ class _SessionRow extends StatelessWidget {
     Color loopColor;
     if (session.loops == 0) {
       loopTint = AppColors.mintBg;
-      loopColor = AppColors.primaryGreenDark;
+      loopColor = AppColors.greenInk;
     } else if (session.loops == 1) {
       loopTint = AppColors.amberBg;
       loopColor = AppColors.amber;
@@ -181,9 +181,9 @@ class _SessionRow extends StatelessWidget {
               ),
               const SizedBox(width: 12),
               if (session.passed) ...[
-                const Icon(Icons.check_circle_rounded, color: AppColors.primaryGreen, size: 18),
+                const Icon(Icons.check_circle_rounded, color: AppColors.greenInk, size: 18),
                 const SizedBox(width: 4),
-                Text('Passed', style: AppTypography.bodyStrong(color: AppColors.primaryGreen)),
+                Text('Passed', style: AppTypography.bodyStrong(color: AppColors.greenInk)),
               ],
             ],
           ),

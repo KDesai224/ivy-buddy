@@ -81,7 +81,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         TextField(
                           controller: _nameController,
                           style: AppTypography.title(),
-                          cursorColor: AppColors.primaryGreen,
+                          cursorColor: AppColors.greenInk,
                           decoration: const InputDecoration(
                             isDense: true,
                             border: InputBorder.none,
@@ -263,7 +263,7 @@ class _ShapeChip extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(999),
             border: Border.all(
-              color: selected ? AppColors.primaryGreen : AppColors.border,
+              color: selected ? AppColors.progressGreen : AppColors.border,
               width: selected ? 1.5 : 1,
             ),
           ),
@@ -271,7 +271,7 @@ class _ShapeChip extends StatelessWidget {
           child: Text(
             label,
             style: AppTypography.bodyStrong(
-              color: selected ? AppColors.primaryGreenDark : AppColors.ink,
+              color: selected ? AppColors.greenInk : AppColors.ink,
             ),
             overflow: TextOverflow.ellipsis,
           ),
@@ -306,7 +306,7 @@ class _ToggleRow extends StatelessWidget {
           Switch(
             value: value,
             onChanged: onChanged,
-            activeThumbColor: AppColors.primaryGreen,
+            activeThumbColor: AppColors.progressGreen,
           ),
         ],
       ),

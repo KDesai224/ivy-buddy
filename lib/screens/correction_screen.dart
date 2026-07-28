@@ -95,7 +95,7 @@ class _CorrectionScreenState extends State<CorrectionScreen> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text('BUDDY SAYS', style: AppTypography.eyebrow(color: AppColors.coral)),
+                              Text('BUDDY SAYS', style: AppTypography.eyebrow(color: AppColors.coralInk)),
                               const SizedBox(height: 8),
                               Text(
                                 '"Plants make their food from milk and sand."',
@@ -126,7 +126,7 @@ class _CorrectionScreenState extends State<CorrectionScreen> {
                               Expanded(
                                 child: Text(
                                   'Almost — remember the three things from the lesson.',
-                                  style: AppTypography.body(color: AppColors.coral),
+                                  style: AppTypography.body(color: AppColors.coralInk),
                                 ),
                               ),
                             ],
@@ -142,7 +142,7 @@ class _CorrectionScreenState extends State<CorrectionScreen> {
                               Expanded(
                                 child: Text(
                                   'Locked — this gets reported to your parent.',
-                                  style: AppTypography.bodyStrong(color: AppColors.coral),
+                                  style: AppTypography.bodyStrong(color: AppColors.coralInk),
                                 ),
                               ),
                             ],
@@ -160,7 +160,7 @@ class _CorrectionScreenState extends State<CorrectionScreen> {
                                 Row(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    const Icon(Icons.volume_up_rounded, size: 20, color: AppColors.primaryGreen),
+                                    const Icon(Icons.volume_up_rounded, size: 20, color: AppColors.greenInk),
                                     const SizedBox(width: 8),
                                     Expanded(
                                       child: Text(
@@ -230,7 +230,7 @@ class _OptionTile extends StatelessWidget {
     Color border = AppColors.border;
     Color textColor = AppColors.ink;
     Color chipBg = AppColors.mintBgLight;
-    Color chipText = AppColors.primaryGreenDark;
+    Color chipText = AppColors.greenInk;
     Widget? trailing;
 
     switch (state) {
@@ -245,10 +245,10 @@ class _OptionTile extends StatelessWidget {
         break;
       case _TileVisualState.correct:
         bg = AppColors.mintBg;
-        border = AppColors.primaryGreen;
-        chipBg = AppColors.primaryGreen;
-        chipText = AppColors.surface;
-        trailing = const Icon(Icons.check_circle_rounded, color: AppColors.primaryGreen, size: 22);
+        border = AppColors.progressGreen;
+        chipBg = AppColors.progressGreen;
+        chipText = AppColors.ink;
+        trailing = const Icon(Icons.check_circle_rounded, color: AppColors.progressGreen, size: 22);
         break;
       case _TileVisualState.dimmed:
         textColor = AppColors.inkMuted;

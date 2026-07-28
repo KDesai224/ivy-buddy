@@ -88,7 +88,7 @@ class StagePill extends StatelessWidget {
           fontWeight: FontWeight.w800,
           letterSpacing: 0.4,
           height: 1.2,
-          color: AppColors.primaryGreenDark,
+          color: AppColors.greenInk,
         ),
       ),
     );

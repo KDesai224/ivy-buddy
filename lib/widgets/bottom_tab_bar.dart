@@ -57,14 +57,15 @@ class _TabButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = active ? AppColors.surface : AppColors.inkMuted;
+    // Active pill is ctaGreen, which needs ink rather than white on top.
+    final color = active ? AppColors.ink : AppColors.inkMuted;
     return InkWell(
       onTap: onTap,
       child: Center(
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           decoration: BoxDecoration(
-            color: active ? AppColors.primaryGreen : Colors.transparent,
+            color: active ? AppColors.ctaGreen : Colors.transparent,
             borderRadius: BorderRadius.circular(999),
           ),
           child: Row(

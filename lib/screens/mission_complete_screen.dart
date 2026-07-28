@@ -89,7 +89,7 @@ class MissionCompleteScreen extends StatelessWidget {
                                 ),
                                 child: const Icon(
                                   Icons.medical_services_rounded,
-                                  color: AppColors.primaryGreen,
+                                  color: AppColors.greenInk,
                                   size: 22,
                                 ),
                               ),

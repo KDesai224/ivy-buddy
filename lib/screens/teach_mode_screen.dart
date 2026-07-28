@@ -227,7 +227,7 @@ class _WaveBar extends StatelessWidget {
       width: 4,
       height: height,
       decoration: BoxDecoration(
-        color: active ? AppColors.primaryGreen : AppColors.border,
+        color: active ? AppColors.progressGreen : AppColors.border,
         borderRadius: BorderRadius.circular(2),
       ),
     );

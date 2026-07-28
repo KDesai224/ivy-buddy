@@ -95,7 +95,7 @@ class _LevelCard extends StatelessWidget {
               value: 120 / 200,
               minHeight: 10,
               backgroundColor: AppColors.border,
-              valueColor: AlwaysStoppedAnimation(AppColors.primaryGreen),
+              valueColor: AlwaysStoppedAnimation(AppColors.progressGreen),
             ),
           ),
           SizedBox(height: isTablet ? 16 : 12),
@@ -114,7 +114,7 @@ class _LevelCard extends StatelessWidget {
               Expanded(
                 child: _StatTile(
                   icon: Icons.emoji_events_rounded,
-                  iconColor: AppColors.primaryGreenDark,
+                  iconColor: AppColors.greenInk,
                   tint: AppColors.mintBg,
                   value: '7',
                   label: 'MISSIONS',
@@ -124,7 +124,7 @@ class _LevelCard extends StatelessWidget {
               Expanded(
                 child: _StatTile(
                   icon: Icons.bolt_rounded,
-                  iconColor: AppColors.primaryGreenDark,
+                  iconColor: AppColors.greenInk,
                   tint: AppColors.mintBg,
                   value: '120',
                   label: 'XP',
@@ -182,7 +182,7 @@ class _LessonCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: AppColors.primaryGreen,
+      color: AppColors.ctaGreen,
       borderRadius: BorderRadius.circular(24),
       child: InkWell(
         borderRadius: BorderRadius.circular(24),
@@ -195,12 +195,12 @@ class _LessonCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    // On ctaGreen the readable foreground is ink, not white.
                     Text('LESSON 3 · PLANTS',
-                        style: AppTypography.eyebrow(
-                            color: Colors.white.withValues(alpha: 0.75))),
+                        style: AppTypography.eyebrow(color: AppColors.greenInk)),
                     const SizedBox(height: 6),
                     Text('How plants make their food',
-                        style: AppTypography.title(color: Colors.white)),
+                        style: AppTypography.title(color: AppColors.ink)),
                   ],
                 ),
               ),
@@ -209,11 +209,11 @@ class _LessonCard extends StatelessWidget {
                 width: 48,
                 height: 48,
                 decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.18),
+                  color: AppColors.surface.withValues(alpha: 0.55),
                   shape: BoxShape.circle,
                 ),
                 child: const Icon(Icons.play_arrow_rounded,
-                    color: Colors.white, size: 30),
+                    color: AppColors.greenInk, size: 30),
               ),
             ],
           ),

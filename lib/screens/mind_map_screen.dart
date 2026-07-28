@@ -103,7 +103,7 @@ class _MindMapScreenState extends State<MindMapScreen> {
                         ? null
                         : Text(
                             _hintMessage!,
-                            style: AppTypography.body(color: AppColors.coral),
+                            style: AppTypography.body(color: AppColors.coralInk),
                           ),
                   ),
                 ],
@@ -150,10 +150,10 @@ class _CenterNode extends StatelessWidget {
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: AppColors.primaryGreen,
+        color: AppColors.progressGreen,
         boxShadow: [
           BoxShadow(
-            color: AppColors.primaryGreen.withValues(alpha: 0.35),
+            color: AppColors.progressGreen.withValues(alpha: 0.35),
             blurRadius: 14,
             offset: const Offset(0, 6),
           ),
@@ -169,7 +169,7 @@ class _CenterNode extends StatelessWidget {
             textAlign: TextAlign.center,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: AppTypography.button(color: AppColors.surface)
+            style: AppTypography.button(color: AppColors.ink)
                 .copyWith(fontSize: isTablet ? 15 : 12),
           ),
         ],
@@ -214,7 +214,7 @@ class _Slot extends StatelessWidget {
             color: filled ? AppColors.mintBg : AppColors.mintBgLight,
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
-              color: filled ? AppColors.primaryGreen : AppColors.border,
+              color: filled ? AppColors.progressGreen : AppColors.border,
               width: filled ? 2 : 1.5,
             ),
           ),
@@ -227,7 +227,7 @@ class _Slot extends StatelessWidget {
                       size: 22,
                       fallback: const Icon(
                         Icons.check_circle,
-                        color: AppColors.primaryGreenDark,
+                        color: AppColors.greenInk,
                         size: 16,
                       ),
                     ),
@@ -235,7 +235,7 @@ class _Slot extends StatelessWidget {
                     Flexible(
                       child: Text(
                         answer,
-                        style: AppTypography.bodyStrong(color: AppColors.primaryGreenDark)
+                        style: AppTypography.bodyStrong(color: AppColors.greenInk)
                             .copyWith(fontSize: 13),
                         overflow: TextOverflow.ellipsis,
                       ),
@@ -272,7 +272,7 @@ class _ConceptChip extends StatelessWidget {
         children: [
           ConceptImage(concept: label, size: 24),
           const SizedBox(width: 8),
-          Text(label, style: AppTypography.button(color: AppColors.primaryGreenDark)),
+          Text(label, style: AppTypography.button(color: AppColors.greenInk)),
         ],
       ),
     );

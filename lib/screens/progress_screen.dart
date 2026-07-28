@@ -23,8 +23,11 @@ class ProgressScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            // No CrossAxisAlignment.stretch here: this Row sits inside a
+            // SingleChildScrollView, so stretching vertically resolves to an
+            // infinite constraint and the screen fails to lay out. Each
+            // _MetricCard sets its own height instead.
             Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Expanded(
                   child: _MetricCard(
@@ -220,7 +223,7 @@ class _Bar extends StatelessWidget {
           width: 14,
           height: (maxBarHeight * heightFraction).clamp(6.0, maxBarHeight),
           decoration: BoxDecoration(
-            color: isLowest ? AppColors.mintBg : AppColors.primaryGreen,
+            color: isLowest ? AppColors.mintBg : AppColors.progressGreen,
             borderRadius: BorderRadius.circular(6),
           ),
         ),
@@ -238,7 +241,7 @@ class _ReportEntryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: AppColors.primaryGreen,
+      color: AppColors.ctaGreen,
       borderRadius: BorderRadius.circular(24),
       child: InkWell(
         borderRadius: BorderRadius.circular(24),
@@ -249,25 +252,25 @@ class _ReportEntryCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
-              Text('DETAILED',
-                  style: AppTypography.eyebrow(color: Colors.white.withValues(alpha: 0.7))),
+              // On ctaGreen the readable foreground is ink, not white.
+              Text('DETAILED', style: AppTypography.eyebrow(color: AppColors.greenInk)),
               const SizedBox(height: 8),
               Text('Learning correction report',
-                  style: AppTypography.title(color: Colors.white)),
+                  style: AppTypography.title(color: AppColors.ink)),
               const SizedBox(height: 8),
               Expanded(
                 child: Text(
                   'See correct/incorrect history and how many correction loops per session.',
-                  style: AppTypography.body(color: Colors.white.withValues(alpha: 0.85)),
+                  style: AppTypography.body(color: AppColors.greenInk),
                   overflow: TextOverflow.fade,
                 ),
               ),
               Row(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
-                  const Icon(Icons.description_rounded, color: Colors.white, size: 20),
+                  const Icon(Icons.description_rounded, color: AppColors.ink, size: 20),
                   const SizedBox(width: 8),
-                  const Icon(Icons.arrow_forward_rounded, color: Colors.white, size: 20),
+                  const Icon(Icons.arrow_forward_rounded, color: AppColors.ink, size: 20),
                 ],
               ),
             ],

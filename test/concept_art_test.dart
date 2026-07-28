@@ -39,8 +39,8 @@ void main() {
         expect(data, contains('<svg'), reason: '$path is not an SVG');
 
         // Throws on malformed markup or unsupported constructs.
-        final picture = await vg.loadPicture(SvgStringLoader(data), null);
-        picture.dispose();
+        final pictureInfo = await vg.loadPicture(SvgStringLoader(data), null);
+        pictureInfo.picture.dispose();
       }
     });
   });

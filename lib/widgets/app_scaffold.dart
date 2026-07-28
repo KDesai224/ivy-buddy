@@ -144,18 +144,18 @@ class LogoMark extends StatelessWidget {
         gradient: const LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFF63C182), AppColors.primaryGreen],
+          colors: [AppColors.ctaGreen, AppColors.progressGreen],
         ),
         borderRadius: BorderRadius.circular(size * 0.32),
         boxShadow: [
           BoxShadow(
-            color: AppColors.primaryGreen.withValues(alpha: 0.3),
+            color: AppColors.progressGreen.withValues(alpha: 0.3),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
         ],
       ),
-      child: Icon(Icons.auto_awesome, color: Colors.white, size: size * 0.5),
+      child: Icon(Icons.auto_awesome, color: AppColors.greenInk, size: size * 0.5),
     );
   }
 }

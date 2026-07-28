@@ -60,7 +60,7 @@ before anyone writes code against them.
 
 ## Phase 1 — Local dev environment `⚡`
 
-Done. `docs/LOCAL_DEV.md` is the entry point; the whole stack was verified from a wiped volume.
+Done. `README.md` is the entry point; the whole stack was verified from a wiped volume.
 
 - [x] Add `docker-compose.yml` with the `postgres:16` service exactly as specified in `CLAUDE.md`
       (`ivybuddy_dev` / `dev` / `dev`, port 5432, named `pgdata` volume). `P0` `⚡`
@@ -79,7 +79,7 @@ Done. `docs/LOCAL_DEV.md` is the entry point; the whole stack was verified from 
 - [x] Flutter `.env` / build config for local / staging / prod API base URLs. `P0` — `config/*.json`
       via `--dart-define-from-file`, read through `lib/config/app_config.dart`. Staging and prod point
       at `.invalid` hosts until a provider is chosen.
-- [x] Write `docs/LOCAL_DEV.md` — one command from clone to running stack. `P1`
+- [x] Write `README.md` — one command from clone to running stack. `P1`
 - [x] CI: `flutter analyze` + `flutter test` + `dotnet test` on PR. `P1`
 
 Carried forward from this phase:
