@@ -1,0 +1,65 @@
+# IvyBuddy local development stack.
+#
+#   docker compose up -d      start Postgres + MinIO
+#   docker compose down       stop, keeping data
+#   docker compose down -v    stop and wipe data (forces a re-seed)
+#
+# See docs/LOCAL_DEV.md for the full clone-to-running-stack walkthrough.
+
+services:
+  db:
+    image: postgres:16
+    container_name: ivybuddy-db
+    environment:
+      POSTGRES_DB: ivybuddy_dev
+      POSTGRES_USER: dev
+      POSTGRES_PASSWORD: dev
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dev -d ivybuddy_dev"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # S3-compatible stand-in for the production asset/CDN layer. Voice files and
+  # lesson images live here; Postgres only ever stores the reference URL.
+  minio:
+    image: minio/minio:RELEASE.2025-04-22T22-12-26Z
+    container_name: ivybuddy-minio
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: dev
+      MINIO_ROOT_PASSWORD: devdevdev
+    ports:
+      - "9000:9000"   # S3 API
+      - "9001:9001"   # web console
+    volumes:
+      - miniodata:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # One-shot: creates the assets bucket and makes it anonymously readable, so the
+  # Flutter client can fetch audio/images by plain URL the way it will from a CDN.
+  minio-init:
+    image: minio/mc:RELEASE.2025-04-16T18-13-26Z
+    container_name: ivybuddy-minio-init
+    depends_on:
+      minio:
+        condition: service_healthy
+    entrypoint: >
+      /bin/sh -c "
+      mc alias set local http://minio:9000 dev devdevdev &&
+      mc mb --ignore-existing local/ivybuddy-assets &&
+      mc anonymous set download local/ivybuddy-assets &&
+      echo 'MinIO ready: bucket ivybuddy-assets is public-read'
+      "
+
+volumes:
+  pgdata:
+  miniodata:

@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/IvyBuddy.Api/IvyBuddy.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/IvyBuddy.Api.Tests/IvyBuddy.Api.Tests.csproj" />
+  </Folder>
+</Solution>

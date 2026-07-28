@@ -1,0 +1,6 @@
+@IvyBuddy.Api_HostAddress = http://localhost:5118
+
+GET {{IvyBuddy.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

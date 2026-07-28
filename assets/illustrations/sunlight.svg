@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="Sunlight">
+  <g stroke="#E0A92E" stroke-width="3.4" stroke-linecap="round">
+    <path d="M24 3.6v4.6M24 39.8v4.6M44.4 24h-4.6M8.2 24H3.6"/>
+    <path d="M38.4 9.6l-3.2 3.2M12.8 35.2l-3.2 3.2M38.4 38.4l-3.2-3.2M12.8 12.8L9.6 9.6"/>
+  </g>
+  <circle cx="24" cy="24" r="12.6" fill="#F3C348"/>
+  <path d="M17.4 18.6a10.6 10.6 0 0 1 13.2-1.6 12.6 12.6 0 0 0-13.2 1.6z" fill="#FBF0D6" opacity=".85"/>
+  <g fill="#1F2A24">
+    <circle cx="20.1" cy="22.6" r="1.7"/>
+    <circle cx="27.9" cy="22.6" r="1.7"/>
+  </g>
+  <path d="M20.4 27.6a4.2 4.2 0 0 0 7.2 0" fill="none" stroke="#1F2A24" stroke-width="2.1" stroke-linecap="round"/>
+  <g fill="#F0665B" opacity=".35">
+    <circle cx="17.4" cy="27" r="1.9"/>
+    <circle cx="30.6" cy="27" r="1.9"/>
+  </g>
+</svg>

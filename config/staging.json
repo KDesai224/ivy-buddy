@@ -1,0 +1,5 @@
+{
+  "FLAVOR": "staging",
+  "API_BASE_URL": "https://api.staging.ivybuddy.invalid",
+  "ASSET_BASE_URL": "https://cdn.staging.ivybuddy.invalid/ivybuddy-assets"
+}

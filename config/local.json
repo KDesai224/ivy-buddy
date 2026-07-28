@@ -1,0 +1,5 @@
+{
+  "FLAVOR": "local",
+  "API_BASE_URL": "http://localhost:5080",
+  "ASSET_BASE_URL": "http://localhost:9000/ivybuddy-assets"
+}
